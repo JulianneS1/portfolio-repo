@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | My Portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #fafafa 0%, #e8f4f8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(49, 130, 206, 0.25);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .auth-header {
+            background: linear-gradient(90deg, #3182ce, #63b3ed);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .auth-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .auth-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+        .auth-body {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 14px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-auth:hover {
+            background-color: #2c5aa0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(49, 130, 206, 0.3);
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 25px;
+            color: #4a5568;
+        }
+
+        .toggle-form a {
+            color: #3182ce;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-form a:hover {
+            text-decoration: underline;
+            color: #2c5aa0;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-error {
+            background-color: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+
+        .alert-success {
+            background-color: #c6f6d5;
+            color: #2f855a;
+            border: 1px solid #9ae6b4;
+        }
+
+        .show-password {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .form-group-password {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2 id="form-title">Welcome!</h2>
+            <p id="form-subtitle">Login to access the portfolio</p>
+        </div>
+        <div class="auth-body">
+            <div id="alert" class="alert"></div>
+            
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group form-group-password">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                    <i class="fa fa-eye toggle-password" onclick="togglePassword('login-password', this)"></i>
+                </div>
+                <button type="submit" class="btn-auth">Login</button>
+                <div class="toggle-form">
+                    Don't have an account? <a href="#" onclick="showRegister(); return false;">Register</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group form-group-password">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required minlength="6">
+                    <i class="fa fa-eye toggle-password" onclick="togglePassword('register-password', this)"></i>
+                </div>
+                <div class="form-group form-group-password">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" name="confirm" required minlength="6">
+                    <i class="fa fa-eye toggle-password" onclick="togglePassword('register-confirm', this)"></i>
+                </div>
+                <button type="submit" class="btn-auth">Register</button>
+                <div class="toggle-form">
+                    Already have an account? <a href="#" onclick="showLogin(); return false;">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+
+        // alert message
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 4000);
+        }
+
+        // Toggle password visibility
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // register form
+        function showRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+            document.getElementById('form-title').textContent = 'Create Account';
+            document.getElementById('form-subtitle').textContent = 'Register to access the portfolio';
+            document.getElementById('alert').style.display = 'none';
+        }
+
+        // login form
+        function showLogin() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('form-title').textContent = 'Welcome Back';
+            document.getElementById('form-subtitle').textContent = 'Login to access the portfolio';
+            document.getElementById('alert').style.display = 'none';
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // registration
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                console.log('Registration form submitted'); // Debug log
+                
+                const name = document.getElementById('register-name').value.trim();
+                const email = document.getElementById('register-email').value.trim();
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+
+                console.log('Form values:', { name, email, password: '***', confirm: '***' }); // Debug log
+
+                if (password !== confirm) {
+                    showAlert('Passwords do not match!', 'error');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showAlert('Password must be at least 6 characters!', 'error');
+                    return;
+                }
+
+                // Check if user already exists
+                let users = [];
+                try {
+                    users = JSON.parse(localStorage.getItem('users') || '[]');
+                } catch (e) {
+                    console.error('Error parsing users:', e);
+                    users = [];
+                }
+
+                if (users.find(u => u.email === email)) {
+                    showAlert('Email already registered!', 'error');
+                    return;
+                }
+
+                // Register
+                users.push({ name, email, password });
+                try {
+                    localStorage.setItem('users', JSON.stringify(users));
+                    console.log('User registered successfully'); // Debug log
+                    showAlert('Registration successful! Please login.', 'success');
+                    setTimeout(() => {
+                        showLogin();
+                        document.getElementById('register-form').reset();
+                    }, 1500);
+                } catch (e) {
+                    console.error('Error saving user:', e);
+                    showAlert('Registration failed. Please try again.', 'error');
+                }
+            });
+
+            // login
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                console.log('Login form submitted'); 
+                
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value;
+
+                let users = [];
+                try {
+                    users = JSON.parse(localStorage.getItem('users') || '[]');
+                } catch (e) {
+                    console.error('Error parsing users:', e);
+                }
+
+                console.log('Total users:', users.length); 
+
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    showAlert('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    showAlert('Invalid email or password!', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
